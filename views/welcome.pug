@@ -1,0 +1,34 @@
+extends layout
+
+block content
+  .card.hero-card.shadow-sm.mb-4
+    .card-body.p-5
+      h1.display-6.fw-bold.mb-3 積みゲーム・積読を、ちゃんと楽しむ記録へ。
+      p.lead.mb-4
+        | Backlog &amp; Reading List Tracker は、買ったまま眠っているゲームや本、クリア・読了した作品をシンプルに管理できるトラッカーです。
+      .d-flex.gap-2.flex-wrap
+        a.btn.btn-light.btn-lg.fw-semibold(href="/auth/register") はじめる（無料登録）
+        a.btn.btn-outline-light.btn-lg(href="/auth/login") ログイン
+
+  .row.g-4
+    .col-md-4
+      .card.h-100.shadow-sm
+        .card-body
+          h2.h5.fw-bold
+            i.bi.bi-joystick.text-primary.me-2
+            | 一元管理
+          p.text-body-secondary.mb-0 Steam・Switch・PS5・Kindle・紙の本など、プラットフォームを横断して購入日や入手元を記録できます。
+    .col-md-4
+      .card.h-100.shadow-sm
+        .card-body
+          h2.h5.fw-bold
+            i.bi.bi-check2-circle.text-success.me-2
+            | ステータス＆感想
+          p.text-body-secondary.mb-0 「未着手・進行中・クリア・中断」の進捗と、クリア時の一言感想をまとめて振り返れます。
+    .col-md-4
+      .card.h-100.shadow-sm
+        .card-body
+          h2.h5.fw-bold
+            i.bi.bi-sliders.text-info.me-2
+            | Cookieカスタマイズ
+          p.text-body-secondary.mb-0 ダークモード、カード/テーブル表示、デフォルトの並び順をあなたの好みに合わせて保存します。

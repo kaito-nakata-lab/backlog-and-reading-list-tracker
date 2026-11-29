@@ -1,0 +1,78 @@
+extends ../layout
+
+block content
+  .row.justify-content-center
+    .col-md-8.col-lg-7
+      .card.shadow-sm
+        .card-body.p-4
+          h1.h4.fw-bold.mb-4 #{title}
+          if errors && errors.length > 0
+            .alert.alert-danger(role="alert")
+              ul.mb-0
+                each err in errors
+                  li #{err}
+          form(action=actionUrl, method="POST")
+            input(type="hidden", name="_csrf", value=csrfToken)
+            .mb-3
+              label.form-label(for="title") タイトル *
+              input#title.form-control(
+                type="text",
+                name="title",
+                value=item.title,
+                required,
+                maxlength="120",
+                placeholder="例：ゼルダの伝説 ティアーズ オブ ザ キングダム / リーダブルコード"
+              )
+            .row.g-3.mb-3
+              .col-sm-6
+                label.form-label(for="category") カテゴリ *
+                select#category.form-select(name="category", required)
+                  each cat in CATEGORIES
+                    option(value=cat, selected=item.category === cat) #{CATEGORY_LABELS[cat]}
+              .col-sm-6
+                label.form-label(for="status") ステータス *
+                select#status.form-select(name="status", required)
+                  each st in STATUSES
+                    option(value=st, selected=item.status === st) #{STATUS_LABELS[st]}
+            .mb-3
+              label.form-label(for="platform") プラットフォーム *
+              input#platform.form-control(
+                type="text",
+                name="platform",
+                value=item.platform,
+                required,
+                maxlength="60",
+                placeholder="例：Steam / Nintendo Switch / PS5 / Kindle / 単行本"
+              )
+            .row.g-3.mb-3
+              .col-sm-6
+                label.form-label(for="acquiredDate") 購入日・入手日
+                input#acquiredDate.form-control(
+                  type="date",
+                  name="acquiredDate",
+                  value=item.acquiredDate
+                )
+              .col-sm-6
+                label.form-label(for="acquiredSource") 入手元
+                input#acquiredSource.form-control(
+                  type="text",
+                  name="acquiredSource",
+                  value=item.acquiredSource,
+                  maxlength="80",
+                  placeholder="例：Steamセール / Amazon / 近所の書店"
+                )
+            .mb-4
+              label.form-label(for="comment") 一言感想
+              textarea#comment.form-control(
+                name="comment",
+                rows="3",
+                maxlength="500",
+                placeholder="プレイ・読了後の感想や積んでいる理由など（500文字以内）"
+              ) #{item.comment}
+            .d-flex.justify-content-between
+              a.btn.btn-outline-secondary(href="/") キャンセル
+              button.btn.btn-primary(type="submit")
+                if mode === 'edit'
+                  | 更新を保存
+                else
+                  | 記録する

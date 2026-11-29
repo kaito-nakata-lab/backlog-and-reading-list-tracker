@@ -1,0 +1,84 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4
+    div
+      h1.h3.fw-bold.mb-1
+        i.bi.bi-shield-lock.text-warning.me-2
+        | 管理者ダッシュボード
+      p.text-body-secondary.small.mb-0 ユーザーアカウントの管理および投稿のモデレーションを行えます
+
+  .card.shadow-sm.mb-4
+    .card-header.fw-bold 登録ユーザー一覧（#{users.length}名）
+    .table-responsive
+      table.table.table-hover.align-middle.mb-0
+        thead
+          tr
+            th ID
+            th ユーザー名
+            th 権限
+            th 登録件数
+            th 状態
+            th.text-end 操作
+        tbody
+          each u in users
+            tr
+              td #{u.id}
+              td.fw-semibold #{u.username}
+              td
+                if u.role === 'ADMIN'
+                  span.badge.text-bg-warning 管理者
+                else
+                  span.badge.text-bg-secondary ユーザー
+              td #{u._count.items} 件
+              td
+                if u.isActive
+                  span.badge.text-bg-success 有効
+                else
+                  span.badge.text-bg-danger 停止中
+              td.text-end
+                if u.id === currentUser.id
+                  span.small.text-body-secondary （ログイン中）
+                else
+                  form.d-inline(
+                    action=`/admin/users/${u.id}/toggle-active`,
+                    method="POST",
+                    data-confirm=`ユーザー「${u.username}」の状態を変更しますか？`
+                  )
+                    input(type="hidden", name="_csrf", value=csrfToken)
+                    if u.isActive
+                      button.btn.btn-outline-danger.btn-sm(type="submit") 停止する
+                    else
+                      button.btn.btn-outline-success.btn-sm(type="submit") 有効化する
+
+  .card.shadow-sm
+    .card-header.fw-bold 全ユーザーの記録（最新100件）
+    .table-responsive
+      table.table.table-hover.align-middle.mb-0
+        thead
+          tr
+            th ID
+            th 所有者
+            th タイトル
+            th カテゴリ
+            th プラットフォーム
+            th ステータス
+            th.text-end 操作
+        tbody
+          each item in items
+            tr
+              td #{item.id}
+              td #{item.user.username}
+              td.fw-semibold #{item.title}
+              td #{CATEGORY_LABELS[item.category]}
+              td #{item.platform}
+              td
+                span(class=`badge status-badge-${item.status}`) #{STATUS_LABELS[item.status]}
+              td.text-end
+                form.d-inline(
+                  action=`/admin/items/${item.id}/delete`,
+                  method="POST",
+                  data-confirm=`「${item.title}」（所有者: ${item.user.username}）を削除しますか？`
+                )
+                  input(type="hidden", name="_csrf", value=csrfToken)
+                  button.btn.btn-outline-danger.btn-sm(type="submit") 削除

@@ -1,0 +1,71 @@
+:root {
+  --tracker-brand-gradient: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.navbar-brand-badge {
+  background: var(--tracker-brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-card {
+  background: var(--tracker-brand-gradient);
+  color: #fff;
+  border: none;
+}
+
+.stat-card {
+  border-left-width: 4px;
+  transition: transform 0.15s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.item-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.12);
+}
+
+.comment-preview {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.status-badge-UNSTARTED {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.status-badge-IN_PROGRESS {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+.status-badge-COMPLETED {
+  background-color: #00af5c;
+  color: #fff;
+}
+
+.status-badge-DROPPED {
+  background-color: #dc3545;
+  color: #fff;
+}

@@ -1,0 +1,50 @@
+extends ../layout
+
+block content
+  .row.justify-content-center
+    .col-md-5
+      .card.shadow-sm
+        .card-body.p-4
+          h1.h4.fw-bold.mb-4 新規ユーザー登録
+          if error
+            .alert.alert-danger(role="alert") #{error}
+          form(action="/auth/register", method="POST")
+            input(type="hidden", name="_csrf", value=csrfToken)
+            .mb-3
+              label.form-label(for="username") ユーザー名
+              input#username.form-control(
+                type="text",
+                name="username",
+                value=username,
+                required,
+                minlength="3",
+                maxlength="30",
+                autocomplete="username"
+              )
+              .form-text 3〜30文字の半角英数字・_・- が利用できます。
+            .mb-3
+              label.form-label(for="password") パスワード
+              input#password.form-control(
+                type="password",
+                name="password",
+                required,
+                minlength="8",
+                maxlength="100",
+                autocomplete="new-password"
+              )
+              .form-text 8文字以上で入力してください。
+            .mb-4
+              label.form-label(for="passwordConfirm") パスワード（確認）
+              input#passwordConfirm.form-control(
+                type="password",
+                name="passwordConfirm",
+                required,
+                minlength="8",
+                maxlength="100",
+                autocomplete="new-password"
+              )
+            button.btn.btn-primary.w-100(type="submit") 登録する
+          hr.my-4
+          p.text-center.small.mb-0
+            | すでにアカウントをお持ちの方は
+            a.ms-1(href="/auth/login") ログイン

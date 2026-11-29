@@ -1,0 +1,167 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.flex-wrap.gap-2.mb-4
+    div
+      h1.h3.fw-bold.mb-1 マイコレクション
+      p.text-body-secondary.small.mb-0 積みゲーム・積読とクリア記録を管理できます
+    a.btn.btn-primary(href="/items/new")
+      i.bi.bi-plus-lg.me-1
+      | 新しい記録を追加
+
+  //- サマリーカード
+  .row.g-3.mb-4
+    .col-6.col-md
+      .card.stat-card.border-start.border-secondary.shadow-sm
+        .card-body.py-2.px-3
+          .small.text-body-secondary 合計
+          .fs-4.fw-bold #{summary.total}
+    .col-6.col-md
+      .card.stat-card.border-start.border-secondary.shadow-sm
+        .card-body.py-2.px-3
+          .small.text-body-secondary 未着手
+          .fs-4.fw-bold #{summary.UNSTARTED}
+    .col-6.col-md
+      .card.stat-card.border-start.border-primary.shadow-sm
+        .card-body.py-2.px-3
+          .small.text-body-secondary 進行中
+          .fs-4.fw-bold.text-primary #{summary.IN_PROGRESS}
+    .col-6.col-md
+      .card.stat-card.border-start.border-success.shadow-sm
+        .card-body.py-2.px-3
+          .small.text-body-secondary クリア・読了
+          .fs-4.fw-bold.text-success #{summary.COMPLETED}
+    .col-12.col-md
+      .card.stat-card.border-start.border-danger.shadow-sm
+        .card-body.py-2.px-3
+          .small.text-body-secondary 中断
+          .fs-4.fw-bold.text-danger #{summary.DROPPED}
+
+  //- 検索・絞り込み & Cookie表示カスタマイズバー
+  .card.shadow-sm.mb-4
+    .card-body
+      .row.g-3.align-items-end
+        .col-lg-7
+          form.row.g-2.align-items-end(action="/", method="GET")
+            .col-sm-5
+              label.form-label.small.mb-1(for="q") キーワード検索
+              input#q.form-control.form-control-sm(
+                type="search",
+                name="q",
+                value=filters.q,
+                placeholder="タイトル・機種・入手元・感想"
+              )
+            .col-sm-3
+              label.form-label.small.mb-1(for="category") カテゴリ
+              select#category.form-select.form-select-sm(name="category")
+                option(value="") すべて
+                each cat in CATEGORIES
+                  option(value=cat, selected=filters.category === cat) #{CATEGORY_LABELS[cat]}
+            .col-sm-3
+              label.form-label.small.mb-1(for="status") ステータス
+              select#status.form-select.form-select-sm(name="status")
+                option(value="") すべて
+                each st in STATUSES
+                  option(value=st, selected=filters.status === st) #{STATUS_LABELS[st]}
+            .col-sm-1.d-grid
+              button.btn.btn-secondary.btn-sm(type="submit") 絞込
+        .col-lg-5
+          form.row.g-2.align-items-end(action="/preferences", method="POST")
+            input(type="hidden", name="_csrf", value=csrfToken)
+            input(type="hidden", name="returnTo", value=currentPath)
+            .col-5
+              label.form-label.small.mb-1(for="prefSort") 並び順（Cookie保存）
+              select#prefSort.form-select.form-select-sm(name="sort")
+                option(value="updated_desc", selected=prefs.sort === 'updated_desc') 更新が新しい順
+                option(value="acquired_desc", selected=prefs.sort === 'acquired_desc') 購入日が新しい順
+                option(value="title_asc", selected=prefs.sort === 'title_asc') タイトル昇順
+            .col-4
+              label.form-label.small.mb-1(for="prefView") 表示形式
+              select#prefView.form-select.form-select-sm(name="view")
+                option(value="cards", selected=prefs.view === 'cards') カード
+                option(value="table", selected=prefs.view === 'table') テーブル
+            .col-3.d-grid
+              button.btn.btn-outline-primary.btn-sm(type="submit") 適用
+
+  if items.length === 0
+    .card.shadow-sm
+      .card-body.text-center.py-5
+        i.bi.bi-inbox.display-4.text-body-secondary
+        p.mt-3.mb-3.text-body-secondary 該当する記録がまだありません。
+        a.btn.btn-primary(href="/items/new") 最初の1件を記録する
+  else if prefs.view === 'table'
+    .card.shadow-sm
+      .table-responsive
+        table.table.table-hover.align-middle.mb-0
+          thead
+            tr
+              th タイトル
+              th カテゴリ
+              th プラットフォーム
+              th 購入日 / 入手元
+              th ステータス
+              th 一言感想
+              th.text-end 操作
+          tbody
+            each item in items
+              tr
+                td.fw-semibold #{item.title}
+                td
+                  span.badge.text-bg-light.border #{CATEGORY_LABELS[item.category]}
+                td #{item.platform}
+                td.small
+                  if item.acquiredDate
+                    div #{item.acquiredDate.toISOString().slice(0, 10)}
+                  if item.acquiredSource
+                    div.text-body-secondary #{item.acquiredSource}
+                  if !item.acquiredDate && !item.acquiredSource
+                    span.text-body-secondary -
+                td
+                  span(class=`badge status-badge-${item.status}`) #{STATUS_LABELS[item.status]}
+                td.small.comment-preview #{item.comment || '-'}
+                td.text-end.text-nowrap
+                  a.btn.btn-outline-secondary.btn-sm.me-1(href=`/items/${item.id}/edit`) 編集
+                  form.d-inline(
+                    action=`/items/${item.id}/delete`,
+                    method="POST",
+                    data-confirm=`「${item.title}」を削除してもよろしいですか？`
+                  )
+                    input(type="hidden", name="_csrf", value=csrfToken)
+                    button.btn.btn-outline-danger.btn-sm(type="submit") 削除
+  else
+    .row.g-3
+      each item in items
+        .col-md-6.col-lg-4
+          .card.h-100.shadow-sm.item-card
+            .card-body.d-flex.flex-column
+              .d-flex.justify-content-between.align-items-start.gap-2.mb-2
+                span.badge.text-bg-light.border #{CATEGORY_LABELS[item.category]}
+                span(class=`badge status-badge-${item.status}`) #{STATUS_LABELS[item.status]}
+              h2.h5.card-title.fw-bold.mb-1 #{item.title}
+              p.small.text-body-secondary.mb-2
+                i.bi.bi-display.me-1
+                | #{item.platform}
+              if item.acquiredDate || item.acquiredSource
+                p.small.text-body-secondary.mb-2
+                  i.bi.bi-bag.me-1
+                  if item.acquiredDate
+                    span.me-2 #{item.acquiredDate.toISOString().slice(0, 10)}
+                  if item.acquiredSource
+                    span (#{item.acquiredSource})
+              if item.comment
+                p.card-text.small.comment-preview.mt-1.mb-3 #{item.comment}
+              else
+                p.card-text.small.text-body-secondary.fst-italic.mt-1.mb-3 感想はまだありません
+              .mt-auto.pt-2.border-top.d-flex.justify-content-end.gap-2
+                a.btn.btn-outline-secondary.btn-sm(href=`/items/${item.id}/edit`)
+                  i.bi.bi-pencil.me-1
+                  | 編集
+                form.d-inline(
+                  action=`/items/${item.id}/delete`,
+                  method="POST",
+                  data-confirm=`「${item.title}」を削除してもよろしいですか？`
+                )
+                  input(type="hidden", name="_csrf", value=csrfToken)
+                  button.btn.btn-outline-danger.btn-sm(type="submit")
+                    i.bi.bi-trash.me-1
+                    | 削除

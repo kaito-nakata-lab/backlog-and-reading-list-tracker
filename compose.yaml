@@ -1,0 +1,37 @@
+services:
+  app:
+    build: .
+    tty: true
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/backlog_tracker
+      - TEST_DATABASE_URL=postgresql://postgres:postgres@db:5432/backlog_tracker_test
+      - SESSION_SECRET=dev-session-secret-change-in-production
+      - PORT=8000
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=backlog_tracker
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  node_modules:
+  postgres_data:

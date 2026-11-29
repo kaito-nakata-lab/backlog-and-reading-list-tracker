@@ -1,0 +1,8 @@
+.agents/
+.claude/
+.windsurf/
+node_modules/
+*.log
+yarn.lock
+/generated/prisma
+.env
