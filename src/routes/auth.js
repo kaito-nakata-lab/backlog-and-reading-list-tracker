@@ -103,6 +103,7 @@ function createAuthRouter(prisma) {
     res.render('auth/login', {
       title: 'ログイン',
       error: null,
+      notice: typeof req.query.notice === 'string' ? req.query.notice : null,
       username: '',
     });
   });
@@ -116,6 +117,7 @@ function createAuthRouter(prisma) {
       return res.status(401).render('auth/login', {
         title: 'ログイン',
         error: 'ユーザー名またはパスワードが正しくありません。',
+        notice: null,
         username,
       });
     }
@@ -125,6 +127,7 @@ function createAuthRouter(prisma) {
       return res.status(401).render('auth/login', {
         title: 'ログイン',
         error: 'ユーザー名またはパスワードが正しくありません。',
+        notice: null,
         username,
       });
     }
@@ -133,6 +136,7 @@ function createAuthRouter(prisma) {
       return res.status(403).render('auth/login', {
         title: 'ログイン',
         error: 'このアカウントは管理者によって停止されています。',
+        notice: null,
         username,
       });
     }
