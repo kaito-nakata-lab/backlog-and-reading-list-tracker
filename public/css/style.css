@@ -1,5 +1,7 @@
 :root {
   --tracker-brand-gradient: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  --tracker-completed-color: #10b981;
+  --tracker-dropped-color: #ef5350;
 }
 
 body {
@@ -36,6 +38,22 @@ main {
   transform: translateY(-2px);
 }
 
+.stat-card-completed {
+  border-left-color: var(--tracker-completed-color) !important;
+}
+
+.stat-text-completed {
+  color: var(--tracker-completed-color);
+}
+
+.stat-card-dropped {
+  border-left-color: var(--tracker-dropped-color) !important;
+}
+
+.stat-text-dropped {
+  color: var(--tracker-dropped-color);
+}
+
 .item-card {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -61,11 +79,11 @@ main {
 }
 
 .status-badge-COMPLETED {
-  background-color: #00af5c;
+  background-color: var(--tracker-completed-color);
   color: #fff;
 }
 
 .status-badge-DROPPED {
-  background-color: #dc3545;
+  background-color: var(--tracker-dropped-color);
   color: #fff;
 }

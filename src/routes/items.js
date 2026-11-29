@@ -11,6 +11,12 @@ const CATEGORY_LABELS = {
   OTHER: 'その他',
 };
 
+const CATEGORY_ICONS = {
+  GAME: 'bi-controller',
+  BOOK: 'bi-book',
+  OTHER: 'bi-three-dots',
+};
+
 const STATUS_LABELS = {
   UNSTARTED: '未着手',
   IN_PROGRESS: '進行中',
@@ -153,6 +159,7 @@ function createItemsRouter(prisma, { requireAuth }) {
       summary,
       filters: { q, category: filterCategory, status: filterStatus },
       CATEGORY_LABELS,
+      CATEGORY_ICONS,
       STATUS_LABELS,
       CATEGORIES,
       STATUSES,
@@ -336,5 +343,6 @@ function createItemsRouter(prisma, { requireAuth }) {
 module.exports = {
   createItemsRouter,
   CATEGORY_LABELS,
+  CATEGORY_ICONS,
   STATUS_LABELS,
 };

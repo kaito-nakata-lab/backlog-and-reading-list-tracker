@@ -1,7 +1,7 @@
 'use strict';
 
 const express = require('express');
-const { CATEGORY_LABELS, STATUS_LABELS } = require('./items');
+const { CATEGORY_LABELS, CATEGORY_ICONS, STATUS_LABELS } = require('./items');
 
 function createAdminRouter(prisma, { requireAdmin }) {
   const router = express.Router();
@@ -39,6 +39,7 @@ function createAdminRouter(prisma, { requireAdmin }) {
       users,
       items,
       CATEGORY_LABELS,
+      CATEGORY_ICONS,
       STATUS_LABELS,
     });
   });

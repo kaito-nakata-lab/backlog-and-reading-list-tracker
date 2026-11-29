@@ -70,7 +70,10 @@ block content
               td #{item.id}
               td #{item.user.username}
               td.fw-semibold #{item.title}
-              td #{CATEGORY_LABELS[item.category]}
+              td
+                span.badge.text-bg-light.border
+                  i.bi.me-1(class=CATEGORY_ICONS[item.category])
+                  | #{CATEGORY_LABELS[item.category]}
               td #{item.platform}
               td
                 span(class=`badge status-badge-${item.status}`) #{STATUS_LABELS[item.status]}
