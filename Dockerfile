@@ -24,4 +24,4 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["yarn", "start"]
+CMD ["sh", "-c", "yarn prisma migrate deploy && exec yarn start"]
