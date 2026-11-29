@@ -14,6 +14,7 @@ const { createAuthRouter } = require('./routes/auth');
 const { createItemsRouter } = require('./routes/items');
 const { createPreferencesRouter } = require('./routes/preferences');
 const { createAdminRouter } = require('./routes/admin');
+const { createAccountRouter } = require('./routes/account');
 
 function createApp({ prisma, pool, sessionSecret }) {
   if (!sessionSecret) {
@@ -97,6 +98,7 @@ function createApp({ prisma, pool, sessionSecret }) {
   app.use(verifyCsrfToken);
 
   app.use('/auth', createAuthRouter(prisma));
+  app.use('/account', createAccountRouter(prisma, { requireAuth }));
   app.use('/preferences', createPreferencesRouter());
   app.use('/admin', createAdminRouter(prisma, { requireAdmin }));
   app.use('/', createItemsRouter(prisma, { requireAuth }));

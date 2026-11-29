@@ -6,6 +6,8 @@ block content
       .card.shadow-sm
         .card-body.p-4
           h1.h4.fw-bold.mb-4 ログイン
+          if notice === 'account_deleted'
+            .alert.alert-info(role="alert") アカウントと関連データを完全に削除しました。
           if error
             .alert.alert-danger(role="alert") #{error}
           form(action="/auth/login", method="POST")

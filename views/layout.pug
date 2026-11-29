@@ -59,7 +59,7 @@ html(lang="ja", data-bs-theme=prefs.theme)
                   i.bi.bi-moon-stars-fill.me-1
                   | ダーク
             if currentUser
-              span.badge.text-bg-secondary.py-2.px-2
+              a.btn.btn-outline-secondary.btn-sm(href="/account", title="アカウント設定")
                 i.bi.bi-person-circle.me-1
                 | #{currentUser.username}
               form.d-inline(action="/auth/logout", method="POST")

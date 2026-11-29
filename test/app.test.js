@@ -252,3 +252,83 @@ test('管理者によるユーザー停止とモデレーション削除が機�
   const count = await prisma.backlogItem.count({ where: { id: targetItem.id } });
   assert.equal(count, 0);
 });
+
+test('アカウント設定（ユーザー名変更・パスワード変更・自己削除）が機能する', async () => {
+  const agent = request.agent(app);
+  const regPage = await agent.get('/auth/register');
+  await agent
+    .post('/auth/register')
+    .type('form')
+    .send({
+      _csrf: extractCsrfToken(regPage.text),
+      username: 'charlie',
+      password: 'Password123!',
+      passwordConfirm: 'Password123!',
+    });
+
+  // 記録を1件作成（アカウント削除時にカスケード削除されるか確認用）
+  const newPage = await agent.get('/items/new');
+  await agent
+    .post('/items')
+    .type('form')
+    .send({
+      _csrf: extractCsrfToken(newPage.text),
+      title: '退会前テスト本',
+      category: 'BOOK',
+      platform: 'Kindle',
+      status: 'UNSTARTED',
+    });
+
+  // ユーザー名変更（パスワード誤りは401）
+  const accountPage1 = await agent.get('/account');
+  const badUsernameRes = await agent
+    .post('/account/username')
+    .type('form')
+    .send({
+      _csrf: extractCsrfToken(accountPage1.text),
+      username: 'charlie_v2',
+      currentPassword: 'WrongPassword',
+    });
+  assert.equal(badUsernameRes.status, 401);
+
+  const okUsernameRes = await agent
+    .post('/account/username')
+    .type('form')
+    .send({
+      _csrf: extractCsrfToken(badUsernameRes.text),
+      username: 'charlie_v2',
+      currentPassword: 'Password123!',
+    });
+  assert.equal(okUsernameRes.status, 302);
+
+  // パスワード変更
+  const accountPage2 = await agent.get('/account');
+  const pwRes = await agent
+    .post('/account/password')
+    .type('form')
+    .send({
+      _csrf: extractCsrfToken(accountPage2.text),
+      currentPassword: 'Password123!',
+      newPassword: 'NewPassword456!',
+      newPasswordConfirm: 'NewPassword456!',
+    });
+  assert.equal(pwRes.status, 302);
+
+  // アカウント自己削除
+  const accountPage3 = await agent.get('/account');
+  const delRes = await agent
+    .post('/account/delete')
+    .type('form')
+    .send({
+      _csrf: extractCsrfToken(accountPage3.text),
+      currentPassword: 'NewPassword456!',
+      confirmDelete: 'yes',
+    });
+  assert.equal(delRes.status, 302);
+  assert.match(delRes.headers.location, /^\/auth\/login/);
+
+  const userCount = await prisma.user.count({ where: { username: 'charlie_v2' } });
+  const itemCount = await prisma.backlogItem.count({ where: { title: '退会前テスト本' } });
+  assert.equal(userCount, 0);
+  assert.equal(itemCount, 0);
+});

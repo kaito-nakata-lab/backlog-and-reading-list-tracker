@@ -1,0 +1,146 @@
+extends ../layout
+
+block content
+  .row.justify-content-center
+    .col-lg-8
+      h1.h3.fw-bold.mb-4
+        i.bi.bi-person-gear.text-primary.me-2
+        | アカウント設定
+
+      if notice
+        .alert.alert-success(role="alert") #{notice}
+      if error
+        .alert.alert-danger(role="alert") #{error}
+
+      //- ユーザー名変更
+      .card.shadow-sm.mb-4
+        .card-header.fw-bold ユーザー名の変更
+        .card-body
+          form(action="/account/username", method="POST")
+            input(type="hidden", name="_csrf", value=csrfToken)
+            .mb-3
+              label.form-label(for="newUsername") 新しいユーザー名
+              input#newUsername.form-control(
+                type="text",
+                name="username",
+                value=usernameInput,
+                required,
+                minlength="3",
+                maxlength="30",
+                autocomplete="username"
+              )
+              .form-text 3〜30文字の半角英数字・_・- が利用できます。
+            .mb-3
+              label.form-label(for="usernameCurrentPassword") 現在のパスワード（本人確認）
+              .input-group
+                input#usernameCurrentPassword.form-control(
+                  type="password",
+                  name="currentPassword",
+                  required,
+                  autocomplete="current-password"
+                )
+                button.btn.btn-outline-secondary(
+                  type="button",
+                  data-toggle-password="usernameCurrentPassword",
+                  aria-label="パスワードを表示"
+                )
+                  i.bi.bi-eye-slash
+            button.btn.btn-primary(type="submit") ユーザー名を変更する
+
+      //- パスワード変更
+      .card.shadow-sm.mb-4
+        .card-header.fw-bold パスワードの変更
+        .card-body
+          form(action="/account/password", method="POST")
+            input(type="hidden", name="_csrf", value=csrfToken)
+            .mb-3
+              label.form-label(for="currentPasswordForPw") 現在のパスワード
+              .input-group
+                input#currentPasswordForPw.form-control(
+                  type="password",
+                  name="currentPassword",
+                  required,
+                  autocomplete="current-password"
+                )
+                button.btn.btn-outline-secondary(
+                  type="button",
+                  data-toggle-password="currentPasswordForPw",
+                  aria-label="パスワードを表示"
+                )
+                  i.bi.bi-eye-slash
+            .mb-3
+              label.form-label(for="newPassword") 新しいパスワード
+              .input-group
+                input#newPassword.form-control(
+                  type="password",
+                  name="newPassword",
+                  required,
+                  minlength="8",
+                  maxlength="100",
+                  autocomplete="new-password"
+                )
+                button.btn.btn-outline-secondary(
+                  type="button",
+                  data-toggle-password="newPassword",
+                  aria-label="パスワードを表示"
+                )
+                  i.bi.bi-eye-slash
+              .form-text 8文字以上で入力してください。
+            .mb-3
+              label.form-label(for="newPasswordConfirm") 新しいパスワード（確認）
+              .input-group
+                input#newPasswordConfirm.form-control(
+                  type="password",
+                  name="newPasswordConfirm",
+                  required,
+                  minlength="8",
+                  maxlength="100",
+                  autocomplete="new-password"
+                )
+                button.btn.btn-outline-secondary(
+                  type="button",
+                  data-toggle-password="newPasswordConfirm",
+                  aria-label="パスワードを表示"
+                )
+                  i.bi.bi-eye-slash
+            button.btn.btn-primary(type="submit") パスワードを変更する
+
+      //- アカウント削除
+      .card.border-danger.shadow-sm
+        .card-header.bg-danger.text-white.fw-bold
+          i.bi.bi-exclamation-triangle-fill.me-2
+          | アカウントの削除（退会）
+        .card-body
+          p.small.text-body-secondary
+            | アカウントを削除すると、これまで登録した積みゲーム・積読・クリア記録もすべて完全に削除され、元に戻すことはできません。
+          form(
+            action="/account/delete",
+            method="POST",
+            data-confirm="本当にアカウントとすべての記録を削除しますか？この操作は取り消せません。"
+          )
+            input(type="hidden", name="_csrf", value=csrfToken)
+            .mb-3
+              label.form-label(for="deleteCurrentPassword") 現在のパスワード（本人確認）
+              .input-group
+                input#deleteCurrentPassword.form-control(
+                  type="password",
+                  name="currentPassword",
+                  required,
+                  autocomplete="current-password"
+                )
+                button.btn.btn-outline-secondary(
+                  type="button",
+                  data-toggle-password="deleteCurrentPassword",
+                  aria-label="パスワードを表示"
+                )
+                  i.bi.bi-eye-slash
+            .form-check.mb-3
+              input#confirmDelete.form-check-input(
+                type="checkbox",
+                name="confirmDelete",
+                value="yes",
+                required
+              )
+              label.form-check-label.small(for="confirmDelete")
+                | すべてのデータが完全に削除されることを理解し、アカウントを削除します
+            button.btn.btn-danger(type="submit") アカウントを完全に削除する
