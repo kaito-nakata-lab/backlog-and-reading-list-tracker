@@ -39,7 +39,7 @@ main {
 }
 
 .stat-card-completed {
-  border-left-color: var(--tracker-completed-color) !important;
+  border-color: var(--tracker-completed-color) !important;
 }
 
 .stat-text-completed {
@@ -47,7 +47,7 @@ main {
 }
 
 .stat-card-dropped {
-  border-left-color: var(--tracker-dropped-color) !important;
+  border-color: var(--tracker-dropped-color) !important;
 }
 
 .stat-text-dropped {
