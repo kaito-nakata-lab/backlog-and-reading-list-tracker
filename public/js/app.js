@@ -1,7 +1,7 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 削除確認ダイアログ（インライン onsubmit を使わずに制御）
+  // 削除確認ダイアログ
   const confirmForms = document.querySelectorAll('form[data-confirm]');
   for (const form of confirmForms) {
     form.addEventListener('submit', (event) => {
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // パスワード表示・非表示の切り替え（目のマーク）
+  // パスワード表示・非表示の切り替え（非表示＝斜線付き目、表示中＝目）
   const toggleButtons = document.querySelectorAll('button[data-toggle-password]');
   for (const button of toggleButtons) {
     button.addEventListener('click', () => {
@@ -21,11 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const icon = button.querySelector('i');
       if (!input || !icon) return;
 
-      const isHidden = input.type === 'password';
-      input.type = isHidden ? 'text' : 'password';
-      icon.classList.toggle('bi-eye', !isHidden);
-      icon.classList.toggle('bi-eye-slash', isHidden);
-      button.setAttribute('aria-label', isHidden ? 'パスワードを隠す' : 'パスワードを表示');
+      const willShow = input.type === 'password';
+      input.type = willShow ? 'text' : 'password';
+      icon.classList.toggle('bi-eye', willShow);
+      icon.classList.toggle('bi-eye-slash', !willShow);
+      button.setAttribute('aria-label', willShow ? 'パスワードを隠す' : 'パスワードを表示');
     });
   }
 });
