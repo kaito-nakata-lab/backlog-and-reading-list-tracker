@@ -3,6 +3,7 @@ yarn.lock
 
 .env
 .env.*
+!.env.example
 
 /generated/prisma
 *.log
