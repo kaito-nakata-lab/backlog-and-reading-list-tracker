@@ -24,25 +24,39 @@ block content
               .form-text 3〜30文字の半角英数字・_・- が利用できます。
             .mb-3
               label.form-label(for="password") パスワード
-              input#password.form-control(
-                type="password",
-                name="password",
-                required,
-                minlength="8",
-                maxlength="100",
-                autocomplete="new-password"
-              )
+              .input-group
+                input#password.form-control(
+                  type="password",
+                  name="password",
+                  required,
+                  minlength="8",
+                  maxlength="100",
+                  autocomplete="new-password"
+                )
+                button.btn.btn-outline-secondary(
+                  type="button",
+                  data-toggle-password="password",
+                  aria-label="パスワードを表示"
+                )
+                  i.bi.bi-eye
               .form-text 8文字以上で入力してください。
             .mb-4
               label.form-label(for="passwordConfirm") パスワード（確認）
-              input#passwordConfirm.form-control(
-                type="password",
-                name="passwordConfirm",
-                required,
-                minlength="8",
-                maxlength="100",
-                autocomplete="new-password"
-              )
+              .input-group
+                input#passwordConfirm.form-control(
+                  type="password",
+                  name="passwordConfirm",
+                  required,
+                  minlength="8",
+                  maxlength="100",
+                  autocomplete="new-password"
+                )
+                button.btn.btn-outline-secondary(
+                  type="button",
+                  data-toggle-password="passwordConfirm",
+                  aria-label="確認用パスワードを表示"
+                )
+                  i.bi.bi-eye
             button.btn.btn-primary.w-100(type="submit") 登録する
           hr.my-4
           p.text-center.small.mb-0

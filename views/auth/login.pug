@@ -21,12 +21,19 @@ block content
               )
             .mb-4
               label.form-label(for="password") パスワード
-              input#password.form-control(
-                type="password",
-                name="password",
-                required,
-                autocomplete="current-password"
-              )
+              .input-group
+                input#password.form-control(
+                  type="password",
+                  name="password",
+                  required,
+                  autocomplete="current-password"
+                )
+                button.btn.btn-outline-secondary(
+                  type="button",
+                  data-toggle-password="password",
+                  aria-label="パスワードを表示"
+                )
+                  i.bi.bi-eye
             button.btn.btn-primary.w-100(type="submit") ログイン
           hr.my-4
           p.text-center.small.mb-0
